@@ -409,62 +409,7 @@ function initContactForm() {
 }
 
 // ==========================================================================
-// 6. 4-PART LAYERED SCROLL SHOWCASE (SLIDE-UP LAYERS ON SCROLL)
-// ==========================================================================
-function initScrollLayerGrid() {
-  const slots = document.querySelectorAll('.scroll-layer-slot');
-  if (!slots.length) return;
-
-  if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-    return;
-  }
-
-  let ticking = false;
-
-  function updateLayers() {
-    ticking = false;
-    const vh = window.innerHeight || document.documentElement.clientHeight;
-
-    slots.forEach((slot) => {
-      const rect = slot.getBoundingClientRect();
-      const slotIndex = parseInt(slot.getAttribute('data-slot-index') || '0', 10);
-      const stagger = slotIndex * 0.035;
-
-      // Normalize progress [0..1] as the card moves from bottom 90% to top 8% of viewport
-      const raw = (vh * 0.90 - rect.top) / (vh * 0.82);
-      const progress = Math.max(0, Math.min(1, raw));
-
-      const layer2 = slot.querySelector('.scroll-layer-slide[data-layer="2"]');
-      const layer3 = slot.querySelector('.scroll-layer-slide[data-layer="3"]');
-
-      if (layer2) {
-        const p2 = Math.max(0, Math.min(1, (progress - (0.08 + stagger)) / 0.34));
-        const y2 = (1 - p2) * 100;
-        layer2.style.transform = `translate3d(0, ${y2.toFixed(2)}%, 0)`;
-      }
-
-      if (layer3) {
-        const p3 = Math.max(0, Math.min(1, (progress - (0.48 + stagger)) / 0.34));
-        const y3 = (1 - p3) * 100;
-        layer3.style.transform = `translate3d(0, ${y3.toFixed(2)}%, 0)`;
-      }
-    });
-  }
-
-  function onScroll() {
-    if (!ticking) {
-      ticking = true;
-      window.requestAnimationFrame(updateLayers);
-    }
-  }
-
-  window.addEventListener('scroll', onScroll, { passive: true });
-  window.addEventListener('resize', onScroll, { passive: true });
-  updateLayers();
-}
-
-// ==========================================================================
-// 7. THEME MODE SWITCHER (ON / OFF TOGGLE WITH SIDE ICON)
+// 6. THEME MODE SWITCHER (ON / OFF TOGGLE WITH SIDE ICON)
 // ==========================================================================
 const MOON_ICON_SVG = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>';
 const SUN_ICON_SVG = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg>';
@@ -508,7 +453,6 @@ function initThemeToggle() {
 document.addEventListener('DOMContentLoaded', () => {
   initThemeToggle();
   initTextPullUp();
-  initScrollLayerGrid();
   initContactDuds();
   initProjectModal();
   initCustomCursor();

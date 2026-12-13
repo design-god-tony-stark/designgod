@@ -132,41 +132,28 @@
         </p>
       </div>
 
-      <!-- 4-Part Layered Scroll Showcase (12 Assets Grouped 1-3, 4-6, 7-9, 10-12) -->
-      <div id="scroll-layer-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 mb-16 scroll-reveal">
-
-        <!-- Part 1: Images 1-3 -->
-        <div class="scroll-layer-slot relative aspect-square rounded-2xl overflow-hidden bg-[#0a0204] shadow-xl" data-slot-index="0">
-          <img src="Assets/Scroll/mockup-opt.png" alt="Archive Showcase 01" class="scroll-layer-img is-base">
-          <img src="Assets/Scroll/mockup-opt2.png" alt="Archive Showcase 02" class="scroll-layer-img scroll-layer-slide" data-layer="2">
-          <img src="Assets/Scroll/mockup-opt3.png" alt="Archive Showcase 03" class="scroll-layer-img scroll-layer-slide" data-layer="3">
-          <span class="scroll-layer-badge">01</span>
+      <!-- Sideways Logo Marquee (Assets/scroll/logo (1)..(7).png) -->
+      <div id="logo-marquee" class="logo-marquee mb-12 scroll-reveal" aria-label="Selected Brand & Client Logos">
+        <div class="logo-marquee-track">
+          <div class="logo-marquee-group">
+            <div class="logo-marquee-item"><img src="Assets/scroll/logo%20(1).png" alt="Horizon Logo" loading="lazy"></div>
+            <div class="logo-marquee-item"><img src="Assets/scroll/logo%20(2).png" alt="Dmflux Logo" loading="lazy"></div>
+            <div class="logo-marquee-item"><img src="Assets/scroll/logo%20(3).png" alt="Deploy Logo" loading="lazy"></div>
+            <div class="logo-marquee-item"><img src="Assets/scroll/logo%20(4).png" alt="Rivobit Logo" loading="lazy"></div>
+            <div class="logo-marquee-item"><img src="Assets/scroll/logo%20(5).png" alt="Cresco DB Logo" loading="lazy"></div>
+            <div class="logo-marquee-item"><img src="Assets/scroll/logo%20(6).png" alt="Phase Logo" loading="lazy"></div>
+            <div class="logo-marquee-item"><img src="Assets/scroll/logo%20(7).png" alt="Novioq Logo" loading="lazy"></div>
+          </div>
+          <div class="logo-marquee-group" aria-hidden="true">
+            <div class="logo-marquee-item"><img src="Assets/scroll/logo%20(1).png" alt=""></div>
+            <div class="logo-marquee-item"><img src="Assets/scroll/logo%20(2).png" alt=""></div>
+            <div class="logo-marquee-item"><img src="Assets/scroll/logo%20(3).png" alt=""></div>
+            <div class="logo-marquee-item"><img src="Assets/scroll/logo%20(4).png" alt=""></div>
+            <div class="logo-marquee-item"><img src="Assets/scroll/logo%20(5).png" alt=""></div>
+            <div class="logo-marquee-item"><img src="Assets/scroll/logo%20(6).png" alt=""></div>
+            <div class="logo-marquee-item"><img src="Assets/scroll/logo%20(7).png" alt=""></div>
+          </div>
         </div>
-
-        <!-- Part 2: Images 4, 5, 10 -->
-        <div class="scroll-layer-slot relative aspect-square rounded-2xl overflow-hidden bg-[#0a0204] shadow-xl" data-slot-index="1">
-          <img src="Assets/Scroll/mockup-opt4.png" alt="Archive Showcase 04" class="scroll-layer-img is-base">
-          <img src="Assets/Scroll/mockup-opt5.png" alt="Archive Showcase 05" class="scroll-layer-img scroll-layer-slide" data-layer="2">
-          <img src="Assets/Scroll/mockup-opt10.png" alt="Archive Showcase 10" class="scroll-layer-img scroll-layer-slide" data-layer="3">
-          <span class="scroll-layer-badge">02</span>
-        </div>
-
-        <!-- Part 3: Images 7-9 -->
-        <div class="scroll-layer-slot relative aspect-square rounded-2xl overflow-hidden bg-[#0a0204] shadow-xl" data-slot-index="2">
-          <img src="Assets/Scroll/mockup-opt7.png" alt="Archive Showcase 07" class="scroll-layer-img is-base">
-          <img src="Assets/Scroll/mockup-opt8.png" alt="Archive Showcase 08" class="scroll-layer-img scroll-layer-slide" data-layer="2">
-          <img src="Assets/Scroll/mockup-opt9.png" alt="Archive Showcase 09" class="scroll-layer-img scroll-layer-slide" data-layer="3">
-          <span class="scroll-layer-badge">03</span>
-        </div>
-
-        <!-- Part 4: Images 11, 6, 12 -->
-        <div class="scroll-layer-slot relative aspect-square rounded-2xl overflow-hidden bg-[#0a0204] shadow-xl" data-slot-index="3">
-          <img src="Assets/Scroll/mockup-opt11.png" alt="Archive Showcase 11" class="scroll-layer-img is-base">
-          <img src="Assets/Scroll/mockup-opt6.png" alt="Archive Showcase 06" class="scroll-layer-img scroll-layer-slide" data-layer="2">
-          <img src="Assets/Scroll/mockup-opt12.png" alt="Archive Showcase 12" class="scroll-layer-img scroll-layer-slide" data-layer="3">
-          <span class="scroll-layer-badge">04</span>
-        </div>
-
       </div>
 
       <!-- Projects Grid (2x2 Balanced Layout) -->
@@ -479,30 +466,17 @@
             </div>
           </div>
 
-          <!-- Project Scope & Estimated Budget -->
-          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-            <div>
-              <label class="block text-xs text-zinc-400 mb-1">Project Scope</label>
-              <select name="project_scope" class="w-full px-3 py-2 rounded-lg bg-black border border-zinc-800 text-white focus:outline-none focus:border-white transition-colors text-xs font-sans">
-                <option value="Visual Identity System">Visual Identity System</option>
-                <option value="Custom Typography & Letterforms">Custom Typography & Letterforms</option>
-                <option value="Social Media Systems & 3D Visuals">Social Media Systems & 3D Visuals</option>
-                <option value="Packaging & Environmental">Packaging & Environmental</option>
-                <option value="Complete Brand Direction & Rebrand">Complete Brand Direction & Rebrand</option>
-                <option value="Design Advisory">Design Advisory</option>
-              </select>
-            </div>
-            <div>
-              <label class="block text-xs text-zinc-400 mb-1">Estimated Budget</label>
-              <select name="budget" class="w-full px-3 py-2 rounded-lg bg-black border border-zinc-800 text-white focus:outline-none focus:border-white transition-colors text-xs font-sans">
-                <option value="$300 – $750">$300 – $750</option>
-                <option value="$750 – $1,500">$750 – $1,500</option>
-                <option value="$1,500 – $3,000">$1,500 – $3,000</option>
-                <option value="$3,000 – $6,000">$3,000 – $6,000</option>
-                <option value="$6,000+">$6,000+</option>
-                <option value="Flexible / Custom Scope">Flexible / Custom Scope</option>
-              </select>
-            </div>
+          <!-- Project Scope -->
+          <div>
+            <label class="block text-xs text-zinc-400 mb-1">Project Scope</label>
+            <select name="project_scope" class="w-full px-3 py-2 rounded-lg bg-black border border-zinc-800 text-white focus:outline-none focus:border-white transition-colors text-xs font-sans">
+              <option value="Visual Identity System">Visual Identity System</option>
+              <option value="Custom Typography & Letterforms">Custom Typography & Letterforms</option>
+              <option value="Social Media Systems & 3D Visuals">Social Media Systems & 3D Visuals</option>
+              <option value="Packaging & Environmental">Packaging & Environmental</option>
+              <option value="Complete Brand Direction & Rebrand">Complete Brand Direction & Rebrand</option>
+              <option value="Design Advisory">Design Advisory</option>
+            </select>
           </div>
 
           <div>

@@ -796,74 +796,103 @@ section.hero-section:hover {
 }
 
 /* ==========================================================================
-   4-PART LAYERED SCROLL SHOWCASE (12 ASSETS, 3 SLIDE-UP LAYERS PER SLOT)
+   SIDEWAYS LOGO MARQUEE STRIP (Assets/scroll/)
+   Seamless horizontal logo showcase right below Selected Works header
    ========================================================================== */
-.scroll-layer-slot {
+.logo-marquee {
   position: relative;
-  border: 1px solid rgba(255, 80, 100, 0.16);
-  transition: border-color 0.35s ease, box-shadow 0.35s ease;
-}
-
-.scroll-layer-slot:hover {
-  border-color: rgba(255, 191, 191, 0.5);
-  box-shadow:
-    0 0 32px -6px rgba(220, 25, 50, 0.38),
-    inset 0 1px 1px 0 rgba(255, 191, 191, 0.35);
-}
-
-.scroll-layer-img {
-  position: absolute;
-  inset: 0;
   width: 100%;
-  height: 100%;
-  object-fit: cover;
+  overflow: hidden;
+  padding: 1.15rem 0;
+  -webkit-mask-image: linear-gradient(to right, transparent 0%, #000 10%, #000 90%, transparent 100%);
+  mask-image: linear-gradient(to right, transparent 0%, #000 10%, #000 90%, transparent 100%);
+}
+
+.logo-marquee-track {
+  display: flex;
+  width: max-content;
   will-change: transform;
+  animation: logoMarqueeScroll 26s linear infinite;
+}
+
+.logo-marquee:hover .logo-marquee-track {
+  animation-play-state: paused;
+}
+
+.logo-marquee-group {
+  display: flex;
+  align-items: center;
+  flex-shrink: 0;
+  gap: 3.25rem;
+  padding-right: 3.25rem;
+}
+
+@media (min-width: 768px) {
+  .logo-marquee-group {
+    gap: 4.5rem;
+    padding-right: 4.5rem;
+  }
+}
+
+.logo-marquee-item {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  height: 36px;
+}
+
+.logo-marquee-item img {
+  height: 22px;
+  width: auto;
+  max-width: 150px;
+  object-fit: contain;
+  opacity: 0.78;
+  transition: opacity 0.25s ease, transform 0.25s ease, filter 0.25s ease;
   user-select: none;
-  pointer-events: none;
+  -webkit-user-drag: none;
 }
 
-.scroll-layer-img.is-base {
-  z-index: 1;
-  transform: translate3d(0, 0, 0);
+@media (min-width: 768px) {
+  .logo-marquee-item img {
+    height: 28px;
+    max-width: 175px;
+  }
 }
 
-.scroll-layer-slide[data-layer="2"] {
-  z-index: 2;
-  transform: translate3d(0, 100%, 0);
-  transition: transform 0.14s cubic-bezier(0.22, 1, 0.36, 1);
-  box-shadow: 0 -10px 30px rgba(0, 0, 0, 0.65);
+.logo-marquee-item:hover img {
+  opacity: 1;
+  transform: scale(1.04);
+  filter: brightness(1.18);
 }
 
-.scroll-layer-slide[data-layer="3"] {
-  z-index: 3;
-  transform: translate3d(0, 100%, 0);
-  transition: transform 0.14s cubic-bezier(0.22, 1, 0.36, 1);
-  box-shadow: 0 -10px 30px rgba(0, 0, 0, 0.65);
-}
-
-.scroll-layer-badge {
-  position: absolute;
-  top: 0.75rem;
-  right: 0.75rem;
-  z-index: 10;
-  font-family: 'Montserrat', sans-serif;
-  letter-spacing: -1px;
-  font-weight: 400;
-  font-size: 10px;
-  padding: 0.15rem 0.5rem;
-  border-radius: 9999px;
-  background: rgba(14, 2, 5, 0.8);
-  border: 1px solid rgba(255, 191, 191, 0.28);
-  color: #FFBFBF;
-  backdrop-filter: blur(8px);
-  -webkit-backdrop-filter: blur(8px);
+@keyframes logoMarqueeScroll {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .scroll-layer-slide[data-layer="2"],
-  .scroll-layer-slide[data-layer="3"] {
-    transform: translate3d(0, 0, 0) !important;
-    transition: none !important;
+  .logo-marquee {
+    -webkit-mask-image: none;
+    mask-image: none;
+  }
+  .logo-marquee-track {
+    animation: none !important;
+    width: 100%;
+    justify-content: center;
+  }
+  .logo-marquee-group {
+    flex-wrap: wrap;
+    justify-content: center;
+    padding-right: 0;
+    gap: 2rem;
+  }
+  .logo-marquee-group[aria-hidden="true"] {
+    display: none;
   }
 }
 
@@ -1043,20 +1072,14 @@ html.light-mode .minimal-card:hover {
     0 8px 20px -6px rgba(15, 23, 42, 0.1);
 }
 
-html.light-mode .scroll-layer-slot {
-  background: #FFF5F5 !important;
-  border: 1px solid rgba(15, 23, 42, 0.1);
+html.light-mode .logo-marquee-item img {
+  filter: brightness(0.55) contrast(1.2);
+  opacity: 0.82;
 }
 
-html.light-mode .scroll-layer-slot:hover {
-  border-color: rgba(15, 23, 42, 0.2);
-  box-shadow: 0 18px 36px -10px rgba(15, 23, 42, 0.22), 0 6px 14px -4px rgba(15, 23, 42, 0.1);
-}
-
-html.light-mode .scroll-layer-badge {
-  background: rgba(255, 255, 255, 0.9);
-  border: 1px solid rgba(220, 38, 38, 0.3);
-  color: #DC2626;
+html.light-mode .logo-marquee-item:hover img {
+  filter: brightness(0.28) contrast(1.25);
+  opacity: 1;
 }
 
 /* Contact Form & Inputs in Light Mode */
