@@ -1,12 +1,10 @@
 /* ==========================================================================
    PETER HEPHZIBAH — MINIMALISTIC PORTFOLIO
    Titles Font: Plus Jakarta Sans (character spacing: -2px)
-   Body Font: Space Grotesk
+   Body Font: Montserrat Regular (character spacing: -1px)
    Palette: Very Dark Red to Black Gradient, Pale Red (#FFBFBF) Titles & Light Buttons,
             Dark Red Buttons, Red Rim Lighting on Hover
    ========================================================================== */
-
-@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,400..800;1,400..800&family=Space+Grotesk:wght@300;400;500;600;700&display=swap');
 
 :root {
   --bg-primary: #020001;
@@ -42,7 +40,9 @@ html {
   background-attachment: fixed !important;
   background-repeat: no-repeat !important;
   color: var(--text-primary);
-  font-family: 'Space Grotesk', -apple-system, BlinkMacSystemFont, sans-serif;
+  font-family: 'Montserrat', -apple-system, BlinkMacSystemFont, sans-serif;
+  font-weight: 400;
+  letter-spacing: -1px;
   scroll-behavior: smooth;
   overflow-x: hidden;
   text-rendering: optimizeLegibility;
@@ -57,9 +57,19 @@ body {
   background-attachment: fixed !important;
   background-repeat: no-repeat !important;
   color: var(--text-primary);
-  font-family: 'Space Grotesk', -apple-system, BlinkMacSystemFont, sans-serif;
-  letter-spacing: -0.5px;
+  font-family: 'Montserrat', -apple-system, BlinkMacSystemFont, sans-serif;
+  font-weight: 400;
+  letter-spacing: -1px;
   line-height: 1.5;
+}
+
+p,
+.font-sans,
+.font-mono,
+.font-light {
+  font-family: 'Montserrat', -apple-system, BlinkMacSystemFont, sans-serif !important;
+  font-weight: 400 !important;
+  letter-spacing: -1px !important;
 }
 
 ::selection {
@@ -72,11 +82,19 @@ body {
    Default accent titles: Pale Red (#FFBFBF)
    Primary featured titles (Header, Selected Works, 7 Years): Pure White (#FFFFFF)
    ========================================================================== */
-h1, h2, h3, h4, h5, h6 {
+h1, h2 {
   font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif !important;
   letter-spacing: -2px !important;
   font-weight: 700;
   line-height: 1.18;
+  color: #FFBFBF;
+}
+
+h3, h4, h5, h6 {
+  font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif !important;
+  letter-spacing: -0.02em !important;
+  font-weight: 700;
+  line-height: 1.24;
   color: #FFBFBF;
 }
 
@@ -96,6 +114,12 @@ h1, h2, h3, h4, h5, h6 {
   letter-spacing: -2px !important;
 }
 
+h3.tracking-neg-1,
+h4.tracking-neg-1,
+.text-xs.tracking-neg-1 {
+  letter-spacing: -0.025em !important;
+}
+
 .tracking-neg-1px {
   letter-spacing: -1px !important;
 }
@@ -107,7 +131,332 @@ h1, h2, h3, h4, h5, h6 {
   display: block;
   overflow: hidden;
   line-height: 1.2;
-  padding-bottom: 0.75rem;
+  padding-bottom: 1.15rem;
+}
+
+.pull-up-mask.hero-headline-mask {
+  overflow: visible;
+  padding-bottom: 0.5rem;
+}
+
+.hero-pull-up-group.is-revealed .pull-up-mask {
+  overflow: visible;
+}
+
+/* ==========================================================================
+   HERO MOCKUP HEADLINE + INTERACTIVE 'BUILD' DESIGN BOX & CURSOR PULL
+   ========================================================================== */
+.hero-headline {
+  font-size: clamp(2.35rem, 9.8vw, 3rem) !important;
+  line-height: 1.08 !important;
+  letter-spacing: -0.045em !important;
+}
+
+@media (min-width: 640px) {
+  .hero-headline {
+    font-size: 3.35rem !important;
+  }
+}
+
+@media (min-width: 768px) {
+  .hero-headline {
+    font-size: 4.15rem !important;
+  }
+}
+
+.hero-headline-line {
+  display: block;
+}
+
+.build-transform-wrap {
+  display: inline-block;
+  position: relative;
+  margin: 0 0.14em 0 0.08em;
+  vertical-align: baseline;
+  z-index: 4;
+}
+
+.build-transform-box {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.03em 0.18em 0.06em;
+  border: 1.5px solid rgba(255, 255, 255, 0.92);
+  background: rgba(0, 0, 0, 0.35);
+  transform: translate(3.4rem, -2.4rem) scale(0.32) rotate(14deg);
+  transform-origin: center center;
+  opacity: 0;
+  will-change: transform, opacity;
+}
+
+.is-revealed .build-transform-box {
+  animation: buildCursorPull 1.65s cubic-bezier(0.75, 0, 0.2, 1) 0.14s forwards;
+}
+
+.build-word {
+  font-family: "Courier New", Courier, monospace !important;
+  font-weight: 700;
+  font-size: 0.95em;
+  letter-spacing: -0.02em !important;
+  color: #FFBFBF;
+  display: inline-block;
+  line-height: 1;
+}
+
+.build-corner {
+  position: absolute;
+  width: 7px;
+  height: 7px;
+  background: #FF1E1E;
+  box-shadow: 0 0 8px rgba(255, 30, 30, 0.45);
+  pointer-events: none;
+}
+
+@media (min-width: 640px) {
+  .build-corner {
+    width: 9px;
+    height: 9px;
+  }
+}
+
+.build-corner-tl { top: -4.5px; left: -4.5px; }
+.build-corner-tr { top: -4.5px; right: -4.5px; }
+.build-corner-bl { bottom: -4.5px; left: -4.5px; }
+.build-corner-br { bottom: -4.5px; right: -4.5px; }
+
+.build-cursor {
+  position: absolute;
+  left: -24px;
+  bottom: -24px;
+  width: 28px;
+  height: 28px;
+  pointer-events: none;
+  opacity: 0;
+  transform-origin: top right;
+  filter: drop-shadow(0 0 10px rgba(72, 255, 160, 0.22)) drop-shadow(0 4px 10px rgba(0, 0, 0, 0.75));
+  will-change: transform, opacity;
+}
+
+@media (min-width: 640px) {
+  .build-cursor {
+    left: -30px;
+    bottom: -30px;
+    width: 34px;
+    height: 34px;
+  }
+}
+
+.is-revealed .build-cursor {
+  animation: cursorGrabMotion 1.65s cubic-bezier(0.75, 0, 0.2, 1) 0.14s forwards;
+}
+
+@keyframes buildCursorPull {
+  0% {
+    opacity: 0;
+    transform: translate(3.4rem, -2.4rem) scale(0.32) rotate(14deg);
+  }
+  20% {
+    opacity: 1;
+    transform: translate(2.55rem, -1.75rem) scale(0.44) rotate(10deg);
+  }
+  68% {
+    opacity: 1;
+    transform: translate(-0.18rem, 0.16rem) scale(1.06) rotate(-10.2deg);
+  }
+  85% {
+    opacity: 1;
+    transform: translate(0.05rem, -0.04rem) scale(0.985) rotate(-6.2deg);
+  }
+  100% {
+    opacity: 1;
+    transform: translate(0, 0) scale(1) rotate(-7deg);
+  }
+}
+
+@keyframes cursorGrabMotion {
+  0% {
+    opacity: 0;
+    transform: translate(-14px, 14px) scale(1.35) rotate(10deg);
+  }
+  18% {
+    opacity: 1;
+    transform: translate(-3px, 3px) scale(0.9) rotate(-3deg);
+  }
+  68% {
+    opacity: 1;
+    transform: translate(-2px, 3px) scale(1.04) rotate(0deg);
+  }
+  100% {
+    opacity: 1;
+    transform: translate(0, 0) scale(1) rotate(0deg);
+  }
+}
+
+.hero-brush-underline {
+  display: block;
+  width: clamp(11rem, 50vw, 20rem);
+  max-width: 100%;
+  height: auto;
+  margin: 0.7rem auto 0;
+  overflow: visible;
+  opacity: 0;
+  clip-path: inset(0 100% 0 0);
+}
+
+.is-revealed .hero-brush-underline {
+  animation: brushStrokeReveal 0.95s cubic-bezier(0.68, 0, 0.24, 1) 0.55s forwards;
+}
+
+@keyframes brushStrokeReveal {
+  0% {
+    opacity: 0;
+    clip-path: inset(0 100% 0 0);
+  }
+  15% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 1;
+    clip-path: inset(0 0 0 0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .build-transform-box {
+    opacity: 1 !important;
+    transform: rotate(-7deg) !important;
+    animation: none !important;
+  }
+  .build-cursor {
+    opacity: 1 !important;
+    transform: none !important;
+    animation: none !important;
+  }
+  .hero-brush-underline {
+    opacity: 1 !important;
+    clip-path: none !important;
+    animation: none !important;
+  }
+}
+
+/* ==========================================================================
+   ON / OFF THEME SWITCH WITH SIDE ICON
+   ========================================================================== */
+.theme-switch-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.65rem;
+  padding: 0.35rem 0.6rem;
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  color: #FFBFBF;
+  transition: color 0.25s ease, transform 0.2s ease;
+}
+
+.theme-switch-btn:hover {
+  color: #FFFFFF;
+}
+
+.theme-switch-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 15px;
+  height: 15px;
+  flex-shrink: 0;
+}
+
+.theme-switch-icon svg {
+  width: 100%;
+  height: 100%;
+}
+
+.theme-switch-track {
+  position: relative;
+  width: 40px;
+  height: 22px;
+  border-radius: 9999px;
+  background: rgba(45, 6, 12, 0.82);
+  border: 1px solid rgba(255, 191, 191, 0.34);
+  box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.45);
+  transition: background 0.28s ease, border-color 0.28s ease, box-shadow 0.28s ease;
+}
+
+.theme-switch-thumb {
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  width: 16px;
+  height: 16px;
+  border-radius: 9999px;
+  background: #FFBFBF;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.4);
+  transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), background 0.28s ease;
+}
+
+.theme-switch-btn.is-on .theme-switch-track {
+  background: #DC2626;
+  border-color: #DC2626;
+  box-shadow: 0 0 14px rgba(220, 38, 38, 0.35);
+}
+
+.theme-switch-btn.is-on .theme-switch-thumb {
+  transform: translateX(18px);
+  background: #FFFFFF;
+}
+
+html.light-mode .theme-switch-btn {
+  color: #DC2626;
+}
+
+html.light-mode .theme-switch-btn:hover {
+  color: #991B1B;
+}
+
+@media (max-width: 639px) {
+  .top-bar-shell {
+    top: 0.65rem;
+    padding: 0 0.6rem;
+  }
+  .top-bar-shell .glisse-top-bar.lg-glass {
+    padding: 0.45rem 1.15rem;
+  }
+}
+
+/* Circular Black Brand Logo Badge in Top Panel */
+.brand-logo-circle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 39px;
+  height: 39px;
+  border-radius: 9999px;
+  background-color: #000000 !important;
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  padding: 8px;
+  overflow: hidden;
+  flex-shrink: 0;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.45);
+  transition: transform 0.2s ease, border-color 0.2s ease;
+}
+
+.brand-logo-circle:hover {
+  transform: scale(1.05);
+  border-color: rgba(255, 191, 191, 0.55);
+}
+
+.brand-logo-circle img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+}
+
+html.light-mode .brand-logo-circle {
+  background-color: #000000 !important;
+  border-color: rgba(0, 0, 0, 0.2);
 }
 
 .pull-up-inline {
@@ -183,11 +532,41 @@ h1, h2, h3, h4, h5, h6 {
    Light buttons: Pale Red (#FFBFBF)
    Dark buttons: Dark Red (rgba(45, 6, 12, 0.75))
    ========================================================================== */
-.glass-top-panel {
-  background: var(--glass-panel);
-  backdrop-filter: blur(24px);
-  -webkit-backdrop-filter: blur(24px);
-  border-bottom: 1px solid var(--border-subtle);
+.top-bar-shell {
+  position: fixed;
+  top: 0.75rem;
+  left: 0;
+  right: 0;
+  z-index: 40;
+  display: flex;
+  justify-content: center;
+  padding: 0 0.75rem;
+  pointer-events: none;
+}
+
+.glisse-top-bar.lg-glass {
+  pointer-events: auto;
+  display: flex;
+  align-items: center;
+  padding: 0.5rem 1.85rem;
+  box-shadow: 0 12px 32px -12px rgba(0, 0, 0, 0.42);
+}
+
+html.light-mode .glisse-top-bar.lg-glass {
+  box-shadow: 0 10px 26px -10px rgba(15, 23, 42, 0.14);
+}
+
+.glisse-top-bar > div {
+  position: relative;
+  z-index: 2;
+}
+
+.icon-svg {
+  width: 0.95em;
+  height: 0.95em;
+  flex-shrink: 0;
+  display: inline-block;
+  vertical-align: middle;
 }
 
 /* Dark Red Buttons */
@@ -202,10 +581,10 @@ h1, h2, h3, h4, h5, h6 {
   border: 1px solid rgba(255, 90, 115, 0.28) !important;
   border-radius: 9999px;
   color: #FFBFBF !important;
-  font-family: 'Space Grotesk', sans-serif;
+  font-family: 'Montserrat', sans-serif;
   font-size: 0.85rem;
-  letter-spacing: -0.5px;
-  font-weight: 500;
+  letter-spacing: -1px;
+  font-weight: 400;
   text-decoration: none;
   transition: all 0.25s ease;
   cursor: pointer;
@@ -245,86 +624,51 @@ h1, h2, h3, h4, h5, h6 {
 }
 
 /* ==========================================================================
-   FRACTAL GLASS HEADER BACKDROP WITH RED GLOW
-   Fluted vertical prism glass ribs refracting a deep crimson red aura
+   HEADER / HERO STAGE BACKGROUND IMAGE (cover.jpg.jpg @ 60% -> FADE TO BLACK)
+   Fades completely to solid black just before the Selected Works section
    ========================================================================== */
+.hero-stage {
+  position: relative;
+  background-color: #000000;
+  overflow: hidden;
+}
+
 .hero-fractal-backdrop {
   position: absolute;
-  top: 0;
-  left: 0;
-  right: 0;
-  height: 92vh;
-  min-height: 660px;
-  max-height: 940px;
+  inset: 0;
   overflow: hidden;
   pointer-events: none;
   z-index: 0;
-  mask-image: linear-gradient(to bottom, #000000 0%, rgba(0, 0, 0, 0.96) 62%, rgba(0, 0, 0, 0) 100%);
-  -webkit-mask-image: linear-gradient(to bottom, #000000 0%, rgba(0, 0, 0, 0.96) 62%, rgba(0, 0, 0, 0) 100%);
+  background-color: #000000;
 }
 
-.hero-red-glow {
-  position: absolute;
-  inset: -12% -10% 0 -10%;
-  background:
-    radial-gradient(ellipse 46% 50% at 50% 42%, rgba(225, 22, 54, 0.48) 0%, rgba(165, 12, 34, 0.26) 42%, transparent 76%),
-    radial-gradient(ellipse 72% 58% at 50% 34%, rgba(255, 95, 120, 0.16) 0%, rgba(115, 6, 22, 0.18) 52%, transparent 82%);
-  filter: blur(30px);
-  transform: translateZ(0);
-}
-
-.hero-fractal-flutes {
+.hero-cover-image {
   position: absolute;
   inset: 0;
-  background-image:
-    repeating-linear-gradient(
-      90deg,
-      rgba(255, 255, 255, 0.015) 0px,
-      rgba(255, 191, 191, 0.095) 1px,
-      rgba(255, 85, 110, 0.035) 5px,
-      rgba(4, 0, 2, 0.56) 15px,
-      rgba(0, 0, 0, 0.74) 23px,
-      rgba(255, 191, 191, 0.05) 27px,
-      rgba(255, 255, 255, 0.015) 29px
-    );
-  backdrop-filter: blur(24px) saturate(140%);
-  -webkit-backdrop-filter: blur(24px) saturate(140%);
-  opacity: 0.115;
-  mask-image: radial-gradient(ellipse 88% 82% at 50% 42%, #000000 28%, rgba(0, 0, 0, 0.65) 64%, transparent 98%);
-  -webkit-mask-image: radial-gradient(ellipse 88% 82% at 50% 42%, #000000 28%, rgba(0, 0, 0, 0.65) 64%, transparent 98%);
+  background-image: url('Assets/icons/cover.jpg.jpg');
+  background-size: cover;
+  background-position: center center;
+  background-repeat: no-repeat;
+  opacity: 0.6;
 }
 
-.hero-fractal-prism {
+.hero-cover-fade {
   position: absolute;
   inset: 0;
-  background-image:
-    repeating-linear-gradient(
-      118deg,
-      transparent 0px,
-      transparent 44px,
-      rgba(255, 191, 191, 0.04) 45px,
-      rgba(255, 75, 100, 0.03) 53px,
-      rgba(0, 0, 0, 0.28) 72px,
-      transparent 92px
-    ),
-    repeating-linear-gradient(
-      62deg,
-      transparent 0px,
-      transparent 62px,
-      rgba(255, 255, 255, 0.025) 63px,
-      rgba(220, 30, 60, 0.035) 75px,
-      transparent 108px
-    ),
-    url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='fractalNoise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23fractalNoise)' opacity='0.045'/%3E%3C/svg%3E");
-  mix-blend-mode: screen;
-  opacity: 0.1;
-  mask-image: radial-gradient(ellipse 78% 76% at 50% 42%, #000000 22%, transparent 95%);
-  -webkit-mask-image: radial-gradient(ellipse 78% 76% at 50% 42%, #000000 22%, transparent 95%);
+  background: linear-gradient(
+    to bottom,
+    rgba(0, 0, 0, 0.25) 0%,
+    rgba(0, 0, 0, 0.45) 45%,
+    rgba(0, 0, 0, 0.88) 78%,
+    #000000 94%,
+    #000000 100%
+  );
 }
 
 /* ==========================================================================
    SECTION HOVER RIM LIGHTING (RED — +50% GLOW INTENSITY)
    Atmospheric red perimeter rim glow on section and card hover
+   (Excluded for the top hero/header section)
    ========================================================================== */
 section {
   position: relative;
@@ -341,6 +685,11 @@ section:hover {
     inset 0 0 0 1px rgba(255, 90, 115, 0.25),
     inset 0 1px 2px 0 rgba(255, 191, 191, 0.53),
     inset 0 0 36px -10px rgba(220, 25, 50, 0.22);
+}
+
+section.hero-section:hover {
+  border-color: transparent !important;
+  box-shadow: none !important;
 }
 
 /* Dud Tag */
@@ -497,7 +846,9 @@ section:hover {
   top: 0.75rem;
   right: 0.75rem;
   z-index: 10;
-  font-family: 'Space Grotesk', monospace;
+  font-family: 'Montserrat', sans-serif;
+  letter-spacing: -1px;
+  font-weight: 400;
   font-size: 10px;
   padding: 0.15rem 0.5rem;
   border-radius: 9999px;
@@ -514,4 +865,275 @@ section:hover {
     transform: translate3d(0, 0, 0) !important;
     transition: none !important;
   }
+}
+
+/* ==========================================================================
+   LIGHT MODE THEME (WHITE BACKGROUND + RED ACCENT)
+   Activated via html.light-mode toggled from top panel switch
+   ========================================================================== */
+html.light-mode {
+  background-color: #FFFFFF !important;
+  background-image: radial-gradient(ellipse 90% 60% at 50% -10%, #fff1f2 0%, #ffffff 55%, #ffffff 100%) !important;
+  color: #140507 !important;
+}
+
+html.light-mode body {
+  background-color: transparent !important;
+  background-image: radial-gradient(ellipse 90% 60% at 50% -10%, #fff1f2 0%, #ffffff 55%, #ffffff 100%) !important;
+  color: #140507 !important;
+}
+
+html.light-mode ::selection {
+  background: #DC2626;
+  color: #FFFFFF;
+}
+
+/* Top Panel & Navigation in Light Mode (Glisse Liquid Glass + Clean Shadow) */
+html.light-mode .glisse-top-bar.lg-glass {
+  box-shadow: 0 12px 32px -10px rgba(15, 23, 42, 0.16);
+}
+
+html.light-mode header nav a {
+  color: #52525b !important;
+}
+
+html.light-mode header nav a:hover,
+html.light-mode header a:hover {
+  color: #DC2626 !important;
+}
+
+/* Typography & Red Accents in Light Mode */
+html.light-mode h1,
+html.light-mode h2,
+html.light-mode h3,
+html.light-mode h4,
+html.light-mode h5,
+html.light-mode h6 {
+  color: #DC2626;
+}
+
+html.light-mode h1.text-white,
+html.light-mode h2.text-white,
+html.light-mode h3.text-white,
+html.light-mode header .text-white,
+html.light-mode .hero-pull-up-group .text-white,
+html.light-mode #modal-full-link {
+  color: #110305 !important;
+}
+
+html.light-mode .text-\[\#FFBFBF\] {
+  color: #DC2626 !important;
+}
+
+html.light-mode .text-zinc-300:not(.bg-black\/75):not(.bg-black\/80) {
+  color: #3f3f46 !important;
+}
+
+html.light-mode .text-zinc-400:not(.bg-black\/75):not(.bg-black\/80) {
+  color: #52525b !important;
+}
+
+html.light-mode .text-zinc-500 {
+  color: #71717a !important;
+}
+
+html.light-mode .text-zinc-600 {
+  color: #52525b !important;
+}
+
+/* Secondary Pill Buttons (Red Accent on Crisp Blush Glass) */
+html.light-mode .glass-btn {
+  background: rgba(254, 242, 242, 0.9) !important;
+  border: 1px solid rgba(220, 38, 38, 0.28) !important;
+  color: #B91C1C !important;
+  box-shadow: 0 4px 12px rgba(220, 38, 38, 0.08);
+}
+
+html.light-mode .glass-btn:hover {
+  background: rgba(255, 255, 255, 0.98) !important;
+  border-color: rgba(15, 23, 42, 0.18) !important;
+  color: #991B1B !important;
+  box-shadow: 0 10px 24px -6px rgba(15, 23, 42, 0.18), 0 4px 10px -2px rgba(15, 23, 42, 0.08);
+}
+
+/* Primary Solid Accent Buttons in Light Mode */
+html.light-mode .glass-btn-solid,
+html.light-mode #form-submit-btn {
+  background: #DC2626 !important;
+  color: #FFFFFF !important;
+  border: 1px solid #DC2626 !important;
+  box-shadow: 0 8px 20px -6px rgba(15, 23, 42, 0.24);
+}
+
+html.light-mode .glass-btn-solid:hover,
+html.light-mode #form-submit-btn:hover {
+  background: #B91C1C !important;
+  color: #FFFFFF !important;
+  border-color: #B91C1C !important;
+  box-shadow: 0 14px 28px -6px rgba(15, 23, 42, 0.28), 0 4px 12px -2px rgba(15, 23, 42, 0.12);
+}
+
+/* Header / Hero Cover Backdrop in Light Mode */
+html.light-mode .hero-stage {
+  background-color: #FFFFFF;
+}
+
+html.light-mode .hero-fractal-backdrop {
+  background-color: #FFFFFF;
+}
+
+html.light-mode .hero-cover-image {
+  opacity: 0.22;
+}
+
+html.light-mode .hero-cover-fade {
+  background: linear-gradient(
+    to bottom,
+    rgba(255, 255, 255, 0.45) 0%,
+    rgba(255, 255, 255, 0.65) 45%,
+    rgba(255, 255, 255, 0.94) 80%,
+    #FFFFFF 95%,
+    #FFFFFF 100%
+  );
+}
+
+/* Sections & Clean Elevation Shadows on Hover in Light Mode */
+html.light-mode .border-zinc-900,
+html.light-mode .border-zinc-800 {
+  border-color: rgba(220, 38, 38, 0.14) !important;
+}
+
+html.light-mode section:hover {
+  border-color: rgba(15, 23, 42, 0.14) !important;
+  box-shadow:
+    0 20px 48px -16px rgba(15, 23, 42, 0.14),
+    0 6px 18px -6px rgba(15, 23, 42, 0.08);
+}
+
+html.light-mode section.hero-section:hover {
+  border-color: transparent !important;
+  box-shadow: none !important;
+}
+
+html.light-mode .build-transform-box {
+  border-color: rgba(17, 3, 5, 0.9);
+  background: rgba(255, 255, 255, 0.45);
+}
+
+html.light-mode .build-word {
+  color: #DC2626;
+}
+
+html.light-mode .build-corner {
+  background: #DC2626;
+}
+
+/* Cards & 4-Part Scroll Grid in Light Mode */
+html.light-mode .minimal-card {
+  background: rgba(255, 255, 255, 0.94);
+  border: 1px solid rgba(15, 23, 42, 0.09);
+  box-shadow: 0 10px 30px -14px rgba(15, 23, 42, 0.1);
+}
+
+html.light-mode .minimal-card:hover {
+  background: #FFFFFF;
+  border-color: rgba(15, 23, 42, 0.18);
+  box-shadow:
+    0 22px 46px -14px rgba(15, 23, 42, 0.2),
+    0 8px 20px -6px rgba(15, 23, 42, 0.1);
+}
+
+html.light-mode .scroll-layer-slot {
+  background: #FFF5F5 !important;
+  border: 1px solid rgba(15, 23, 42, 0.1);
+}
+
+html.light-mode .scroll-layer-slot:hover {
+  border-color: rgba(15, 23, 42, 0.2);
+  box-shadow: 0 18px 36px -10px rgba(15, 23, 42, 0.22), 0 6px 14px -4px rgba(15, 23, 42, 0.1);
+}
+
+html.light-mode .scroll-layer-badge {
+  background: rgba(255, 255, 255, 0.9);
+  border: 1px solid rgba(220, 38, 38, 0.3);
+  color: #DC2626;
+}
+
+/* Contact Form & Inputs in Light Mode */
+html.light-mode #contact .max-w-xl.rounded-2xl {
+  background: #FFFFFF !important;
+  border-color: rgba(220, 38, 38, 0.18) !important;
+  box-shadow: 0 14px 40px -14px rgba(220, 38, 38, 0.12);
+}
+
+html.light-mode #transmission-form input,
+html.light-mode #transmission-form select,
+html.light-mode #transmission-form textarea {
+  background: #FFF9F9 !important;
+  border-color: rgba(220, 38, 38, 0.2) !important;
+  color: #140507 !important;
+}
+
+html.light-mode #transmission-form input:focus,
+html.light-mode #transmission-form select:focus,
+html.light-mode #transmission-form textarea:focus {
+  border-color: #DC2626 !important;
+}
+
+html.light-mode #transmission-success {
+  background: #FEF2F2 !important;
+  border-color: rgba(220, 38, 38, 0.3) !important;
+  color: #991B1B !important;
+}
+
+/* Modal & Case Study Surfaces in Light Mode */
+html.light-mode #project-modal {
+  background: rgba(255, 255, 255, 0.92) !important;
+}
+
+html.light-mode #project-modal .modal-box {
+  background: #FFFFFF !important;
+  border-color: rgba(220, 38, 38, 0.22) !important;
+  color: #140507 !important;
+}
+
+html.light-mode #modal-close-btn {
+  background: #FEE2E2 !important;
+  color: #991B1B !important;
+}
+
+html.light-mode #modal-close-btn:hover {
+  background: #DC2626 !important;
+  color: #FFFFFF !important;
+}
+
+html.light-mode #project-modal .bg-zinc-900\/40 {
+  background: #FFF5F5 !important;
+}
+
+html.light-mode #modal-deliverables span {
+  background: #FEF2F2 !important;
+  border-color: rgba(220, 38, 38, 0.2) !important;
+  color: #991B1B !important;
+}
+
+html.light-mode main .bg-zinc-950 {
+  background: #FFF8F8 !important;
+}
+
+html.light-mode .custom-cursor {
+  background: #DC2626;
+  box-shadow: 0 0 10px rgba(220, 38, 38, 0.5);
+}
+
+html.light-mode ::-webkit-scrollbar-track {
+  background: #FFF5F5;
+}
+
+html.light-mode ::-webkit-scrollbar-thumb {
+  background: rgba(220, 38, 38, 0.35);
+}
+
+html.light-mode ::-webkit-scrollbar-thumb:hover {
+  background: #DC2626;
 }

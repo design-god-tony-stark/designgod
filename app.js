@@ -15,20 +15,39 @@ function initTextPullUp() {
   }
 
   const scrollElements = document.querySelectorAll('.scroll-pull-up, .scroll-reveal');
-  const observer = new IntersectionObserver((entries) => {
-    entries.forEach(entry => {
-      if (entry.isIntersecting) {
-        entry.target.classList.add('is-revealed');
-        entry.target.classList.add('is-visible');
-        observer.unobserve(entry.target);
+
+  function revealVisibleElements() {
+    const vh = window.innerHeight || document.documentElement.clientHeight;
+    scrollElements.forEach(el => {
+      if (el.classList.contains('is-revealed')) return;
+      const rect = el.getBoundingClientRect();
+      if (rect.top <= vh + 60) {
+        el.classList.add('is-revealed', 'is-visible');
       }
     });
-  }, {
-    threshold: 0.12,
-    rootMargin: '0px 0px -40px 0px'
-  });
+  }
 
-  scrollElements.forEach(el => observer.observe(el));
+  if ('IntersectionObserver' in window) {
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('is-revealed', 'is-visible');
+          observer.unobserve(entry.target);
+        }
+      });
+    }, {
+      threshold: 0.01,
+      rootMargin: '0px 0px 80px 0px'
+    });
+
+    scrollElements.forEach(el => observer.observe(el));
+  } else {
+    scrollElements.forEach(el => el.classList.add('is-revealed', 'is-visible'));
+  }
+
+  revealVisibleElements();
+  window.addEventListener('scroll', revealVisibleElements, { passive: true });
+  window.addEventListener('hashchange', revealVisibleElements);
 }
 
 // ==========================================================================
@@ -101,23 +120,23 @@ const caseStudies = [
     category: 'Brand Identity Architecture · 2026',
     year: '2026',
     pageUrl: 'qorv.html',
-    mainImage: 'assets/Qorv/qorv-opt.png',
+    mainImage: 'Assets/Qorv/qorv-opt.png',
     tagline: '"Building businesses that scale." Comprehensive brand identity system built on mathematical clearspace, Google Sans typography, outdoor billboards, and executive digital touchpoints.',
     deliverables: ['Rim-Lit Hero Emblem', 'Primary Logo Presentation', 'Logomark Palette Grid', 'Logo Clearspace Specs', 'Google Sans Typography Specs', 'Color Palette Architecture', 'Subway & Street Billboards', 'Tablet Platform UI', 'Physical Merch & Mockups'],
     gallery: [
-      { src: 'assets/Qorv/qorv-opt.png', title: 'Primary Display: Rim-Lit Silhouette & QORV Mark' },
-      { src: 'assets/Qorv/qorv-opt2.png', title: '3D Glass Ribbon Brand Visual' },
-      { src: 'assets/Qorv/qorv-opt3.png', title: 'Building Businesses That Scale (qorv.org)' },
-      { src: 'assets/Qorv/qorv-opt4.png', title: 'Primary Logo Presentation' },
-      { src: 'assets/Qorv/qorv-opt5.png', title: 'Logomark Palette & Modular Variants' },
-      { src: 'assets/Qorv/qorv-opt6.png', title: 'Logo Clearspace & Safe-Zone Geometry' },
-      { src: 'assets/Qorv/qorv-opt7.png', title: 'Primary Typeface (Google Sans)' },
-      { src: 'assets/Qorv/qorv-opt8.png', title: 'Typography Hierarchy Spec' },
-      { src: 'assets/Qorv/qorv-opt9.png', title: 'Brand Colour Palette Architecture' },
-      { src: 'assets/Qorv/qorv-opt10.png', title: 'Executive Brand Spatial Imagery' },
-      { src: 'assets/Qorv/qorv-opt11.png', title: 'Website Platform UI (qorv.org)' },
-      { src: 'assets/Qorv/qorv-opt12.png', title: 'Physical Mockups & Apparel Merch' },
-      { src: 'assets/Qorv/qorv-opt13.png', title: 'Out-of-Home Brand Billboards' }
+      { src: 'Assets/Qorv/qorv-opt.png', title: 'Primary Display: Rim-Lit Silhouette & QORV Mark' },
+      { src: 'Assets/Qorv/qorv-opt2.png', title: '3D Glass Ribbon Brand Visual' },
+      { src: 'Assets/Qorv/qorv-opt3.png', title: 'Building Businesses That Scale (qorv.org)' },
+      { src: 'Assets/Qorv/qorv-opt4.png', title: 'Primary Logo Presentation' },
+      { src: 'Assets/Qorv/qorv-opt5.png', title: 'Logomark Palette & Modular Variants' },
+      { src: 'Assets/Qorv/qorv-opt6.png', title: 'Logo Clearspace & Safe-Zone Geometry' },
+      { src: 'Assets/Qorv/qorv-opt7.png', title: 'Primary Typeface (Google Sans)' },
+      { src: 'Assets/Qorv/qorv-opt8.png', title: 'Typography Hierarchy Spec' },
+      { src: 'Assets/Qorv/qorv-opt9.png', title: 'Brand Colour Palette Architecture' },
+      { src: 'Assets/Qorv/qorv-opt10.png', title: 'Executive Brand Spatial Imagery' },
+      { src: 'Assets/Qorv/qorv-opt11.png', title: 'Website Platform UI (qorv.org)' },
+      { src: 'Assets/Qorv/qorv-opt12.png', title: 'Physical Mockups & Apparel Merch' },
+      { src: 'Assets/Qorv/qorv-opt13.png', title: 'Out-of-Home Brand Billboards' }
     ]
   },
   {
@@ -126,25 +145,25 @@ const caseStudies = [
     category: 'Product & Campaign Architecture · 2025',
     year: '2025',
     pageUrl: 'dmflux.html',
-    mainImage: 'assets/Dmflux/dmflux-opt.png',
+    mainImage: 'Assets/Dmflux/dmflux-opt.png',
     tagline: '"Understand unique and returning visitors. Track, Analyze, Convert." 3D optical glass speech-bubble mark, keynote display architecture, wearable companions, and outdoor transit campaigns.',
     deliverables: ['3D Optical Glass Emblem', 'Logo Grid Construction', 'Keynote Stage Displays', 'Poppins Typography System', 'Emerald Color Specs', 'Smartwatch & iOS UI', 'City Transit Billboards', 'Physical Apparel & Tote Merch'],
     gallery: [
-      { src: 'assets/Dmflux/dmflux-opt.png', title: 'Main 3D Optical Glass Symbol & Wordmark' },
-      { src: 'assets/Dmflux/dmflux-opt2.png', title: 'Logomark Grid & Proportional Alignment' },
-      { src: 'assets/Dmflux/dmflux-opt3.png', title: 'Keynote Stage Display ("Understand unique & returning visitors")' },
-      { src: 'assets/Dmflux/dmflux-opt4.png', title: 'WhatsApp & Telegram Traffic Keynote' },
-      { src: 'assets/Dmflux/dmflux-opt5.png', title: 'Track · Analyze · Convert Core Visual' },
-      { src: 'assets/Dmflux/dmflux-opt6.png', title: 'Mobile Experience Story ("Leads tracked, while you work.")' },
-      { src: 'assets/Dmflux/dmflux-opt7.png', title: 'Primary Typeface (Poppins)' },
-      { src: 'assets/Dmflux/dmflux-opt8.png', title: 'Color Palette Specifications' },
-      { src: 'assets/Dmflux/dmflux-opt9.png', title: 'Wearable Metrics Companion (Smartwatch UI)' },
-      { src: 'assets/Dmflux/dmflux-opt10.png', title: 'iOS Home Screen App Integration' },
-      { src: 'assets/Dmflux/dmflux-opt11.png', title: 'Branded Merchandise (Beanie & Bottle)' },
-      { src: 'assets/Dmflux/dmflux-opt12.png', title: 'Verified Social Profile (@dmflux.app)' },
-      { src: 'assets/Dmflux/dmflux-opt13.png', title: 'City Transit Campaign Receipt Billboard' },
-      { src: 'assets/Dmflux/dmflux-opt14.png', title: 'Outdoor Transit Shelter Campaign' },
-      { src: 'assets/Dmflux/dmflux-opt15.png', title: 'Brand Tote Merchandise ("Know what\'s working.")' }
+      { src: 'Assets/Dmflux/dmflux-opt.png', title: 'Main 3D Optical Glass Symbol & Wordmark' },
+      { src: 'Assets/Dmflux/dmflux-opt2.png', title: 'Logomark Grid & Proportional Alignment' },
+      { src: 'Assets/Dmflux/dmflux-opt3.png', title: 'Keynote Stage Display ("Understand unique & returning visitors")' },
+      { src: 'Assets/Dmflux/dmflux-opt4.png', title: 'WhatsApp & Telegram Traffic Keynote' },
+      { src: 'Assets/Dmflux/dmflux-opt5.png', title: 'Track · Analyze · Convert Core Visual' },
+      { src: 'Assets/Dmflux/dmflux-opt6.png', title: 'Mobile Experience Story ("Leads tracked, while you work.")' },
+      { src: 'Assets/Dmflux/dmflux-opt7.png', title: 'Primary Typeface (Poppins)' },
+      { src: 'Assets/Dmflux/dmflux-opt8.png', title: 'Color Palette Specifications' },
+      { src: 'Assets/Dmflux/dmflux-opt9.png', title: 'Wearable Metrics Companion (Smartwatch UI)' },
+      { src: 'Assets/Dmflux/dmflux-opt10.png', title: 'iOS Home Screen App Integration' },
+      { src: 'Assets/Dmflux/dmflux-opt11.png', title: 'Branded Merchandise (Beanie & Bottle)' },
+      { src: 'Assets/Dmflux/dmflux-opt12.png', title: 'Verified Social Profile (@dmflux.app)' },
+      { src: 'Assets/Dmflux/dmflux-opt13.png', title: 'City Transit Campaign Receipt Billboard' },
+      { src: 'Assets/Dmflux/dmflux-opt14.png', title: 'Outdoor Transit Shelter Campaign' },
+      { src: 'Assets/Dmflux/dmflux-opt15.png', title: 'Brand Tote Merchandise ("Know what\'s working.")' }
     ]
   },
   {
@@ -153,23 +172,23 @@ const caseStudies = [
     category: 'Cloud Infrastructure & Hardware · 2026',
     year: '2025 – 2026',
     pageUrl: 'deploy.html',
-    mainImage: 'assets/Deploy/deploy-opt2.png',
+    mainImage: 'Assets/Deploy/deploy-opt2.png',
     tagline: '"Ship your ideas. Not your time." High-luminescence laser green brand system, glowing glass hardware emblems, Space Grotesk typography, and streamlined wearable/developer UI.',
     deliverables: ['Primary Brand Mark & Slogan', 'App Icon & Fluted Waveform', 'Laser Green Palette Architecture', 'Space Grotesk Font Spec', 'Glowing Glass Hardware Emblem', 'Apple Watch & iOS UI', 'Developer Swag & Pins', 'Physical Apparel'],
     gallery: [
-      { src: 'assets/Deploy/deploy-opt2.png', title: 'Primary Brand Mark ("Ship your ideas. Not your time.")' },
-      { src: 'assets/Deploy/deploy-opt.png', title: 'App Icon & Fluted Laser Green Waveform' },
-      { src: 'assets/Deploy/deploy-opt4.png', title: 'Glowing Glass Emblem Hardware in Hand' },
-      { src: 'assets/Deploy/deploy-opt3.png', title: 'Laser Green Palette Architecture' },
-      { src: 'assets/Deploy/deploy-opt6.png', title: 'Primary Typography Specification (Space Grotesk)' },
-      { src: 'assets/Deploy/deploy-opt5.png', title: 'Physical Apparel ("DEPLOY — SHIP WITH LIGHT SPEED")' },
-      { src: 'assets/Deploy/deploy-opt7.png', title: 'App Ecosystem Placement' },
-      { src: 'assets/Deploy/deploy-opt8.png', title: 'iOS Home Screen Integration' },
-      { src: 'assets/Deploy/deploy-opt9.png', title: 'Apple Watch Deployment Status UI' },
-      { src: 'assets/Deploy/deploy-opt10.png', title: 'Performance Display ("5x faster deployment")' },
-      { src: 'assets/Deploy/deploy-opt13.png', title: 'Developer Enamel Pin Badges' },
-      { src: 'assets/Deploy/deploy-opt14.png', title: 'Developer Workstation Stickers' },
-      { src: 'assets/Deploy/deploy-opt15.png', title: 'Spatial Mineral Brand Texture' }
+      { src: 'Assets/Deploy/deploy-opt2.png', title: 'Primary Brand Mark ("Ship your ideas. Not your time.")' },
+      { src: 'Assets/Deploy/deploy-opt.png', title: 'App Icon & Fluted Laser Green Waveform' },
+      { src: 'Assets/Deploy/deploy-opt4.png', title: 'Glowing Glass Emblem Hardware in Hand' },
+      { src: 'Assets/Deploy/deploy-opt3.png', title: 'Laser Green Palette Architecture' },
+      { src: 'Assets/Deploy/deploy-opt6.png', title: 'Primary Typography Specification (Space Grotesk)' },
+      { src: 'Assets/Deploy/deploy-opt5.png', title: 'Physical Apparel ("DEPLOY — SHIP WITH LIGHT SPEED")' },
+      { src: 'Assets/Deploy/deploy-opt7.png', title: 'App Ecosystem Placement' },
+      { src: 'Assets/Deploy/deploy-opt8.png', title: 'iOS Home Screen Integration' },
+      { src: 'Assets/Deploy/deploy-opt9.png', title: 'Apple Watch Deployment Status UI' },
+      { src: 'Assets/Deploy/deploy-opt10.png', title: 'Performance Display ("5x faster deployment")' },
+      { src: 'Assets/Deploy/deploy-opt13.png', title: 'Developer Enamel Pin Badges' },
+      { src: 'Assets/Deploy/deploy-opt14.png', title: 'Developer Workstation Stickers' },
+      { src: 'Assets/Deploy/deploy-opt15.png', title: 'Spatial Mineral Brand Texture' }
     ]
   },
   {
@@ -178,7 +197,7 @@ const caseStudies = [
     category: 'High-Impact Social Systems · 2024–2026',
     year: '2024 – 2026',
     pageUrl: 'social-media-designs.html',
-    mainImage: 'assets/Social media designs/smd-opt3.png',
+    mainImage: 'Assets/Social media designs/smd-opt3.png',
     tagline: '"Stop chasing customers. Build demand instead." Strategic high-conversion creatives, 3D futuristic AI announcements, QORV x TAS collaborations, and Dmflux performance marketing assets.',
     deliverables: [
       '3D Futuristic AI Visuals',
@@ -191,20 +210,20 @@ const caseStudies = [
       'High-Conversion Flyers'
     ],
     gallery: [
-      { src: 'assets/Social media designs/smd-opt3.png', title: 'QORV 3D Glass Growth Graphic ("Build demand instead")' },
-      { src: 'assets/Social media designs/smd-opt10.png', title: 'ChatATP Studio is LIVE (Cyborg Astronaut)' },
-      { src: 'assets/Social media designs/smd-opt13.png', title: 'ChatATP: A New Season To Build Smarter' },
-      { src: 'assets/Social media designs/smd-opt12.png', title: 'Gurulabs is Cooking! (Bionic Lab Visual)' },
-      { src: 'assets/Social media designs/smd-opt2.png', title: 'Project Amplify: QORV x TAS Bionic Fist Bump' },
-      { src: 'assets/Social media designs/smd-opt9.png', title: 'QORV x TAS ("Two strengths, One shared goal.")' },
-      { src: 'assets/Social media designs/smd-opt7.png', title: 'QORV Digital Authority ("They\'ll look you up.")' },
-      { src: 'assets/Social media designs/smd-opt.png', title: 'Dmflux 3 Free E-Books Drop' },
-      { src: 'assets/Social media designs/smd-opt4.png', title: 'Dmflux WhatsApp Influencer Pro Launch' },
-      { src: 'assets/Social media designs/smd-opt5.png', title: 'Dmflux Audience Opportunity Asset' },
-      { src: 'assets/Social media designs/smd-opt6.png', title: 'Dmflux Tournament Guide Card' },
-      { src: 'assets/Social media designs/smd-opt8.png', title: 'Dmflux ₦200,000 Reward Pool Display' },
-      { src: 'assets/Social media designs/smd-opt11.png', title: 'Dmflux 2027 WhatsApp Influencer Programme Flyer' },
-      { src: 'assets/Social media designs/smd-opt14.png', title: 'Dmflux ProofOverHype 3D Glass Trophy' }
+      { src: 'Assets/Social media designs/smd-opt3.png', title: 'QORV 3D Glass Growth Graphic ("Build demand instead")' },
+      { src: 'Assets/Social media designs/smd-opt10.png', title: 'ChatATP Studio is LIVE (Cyborg Astronaut)' },
+      { src: 'Assets/Social media designs/smd-opt13.png', title: 'ChatATP: A New Season To Build Smarter' },
+      { src: 'Assets/Social media designs/smd-opt12.png', title: 'Gurulabs is Cooking! (Bionic Lab Visual)' },
+      { src: 'Assets/Social media designs/smd-opt2.png', title: 'Project Amplify: QORV x TAS Bionic Fist Bump' },
+      { src: 'Assets/Social media designs/smd-opt9.png', title: 'QORV x TAS ("Two strengths, One shared goal.")' },
+      { src: 'Assets/Social media designs/smd-opt7.png', title: 'QORV Digital Authority ("They\'ll look you up.")' },
+      { src: 'Assets/Social media designs/smd-opt.png', title: 'Dmflux 3 Free E-Books Drop' },
+      { src: 'Assets/Social media designs/smd-opt4.png', title: 'Dmflux WhatsApp Influencer Pro Launch' },
+      { src: 'Assets/Social media designs/smd-opt5.png', title: 'Dmflux Audience Opportunity Asset' },
+      { src: 'Assets/Social media designs/smd-opt6.png', title: 'Dmflux Tournament Guide Card' },
+      { src: 'Assets/Social media designs/smd-opt8.png', title: 'Dmflux ₦200,000 Reward Pool Display' },
+      { src: 'Assets/Social media designs/smd-opt11.png', title: 'Dmflux 2027 WhatsApp Influencer Programme Flyer' },
+      { src: 'Assets/Social media designs/smd-opt14.png', title: 'Dmflux ProofOverHype 3D Glass Trophy' }
     ]
   }
 ];
@@ -249,10 +268,11 @@ function initProjectModal() {
       if (modalFullLink) modalFullLink.href = project.pageUrl;
       if (modalBottomLink) modalBottomLink.href = project.pageUrl;
 
-      // Populate Deliverables
+      // Populate Deliverables (Lucide sparkles SVG icon)
       if (modalDeliverables) {
+        const sparkleSvg = '<svg class="w-3 h-3 inline-block shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11.017 2.814a1 1 0 0 1 1.966 0l1.051 5.558a2 2 0 0 0 1.594 1.594l5.558 1.051a1 1 0 0 1 0 1.966l-5.558 1.051a2 2 0 0 0-1.594 1.594l-1.051 5.558a1 1 0 0 1-1.966 0l-1.051-5.558a2 2 0 0 0-1.594-1.594l-5.558-1.051a1 1 0 0 1 0-1.966l5.558-1.051a2 2 0 0 0 1.594-1.594z"/><path d="M20 2v4"/><path d="M22 4h-4"/><circle cx="4" cy="20" r="2"/></svg>';
         modalDeliverables.innerHTML = project.deliverables
-          .map(d => `<span class="px-2.5 py-1 rounded bg-zinc-900 border border-zinc-800 text-[11px] text-zinc-300">✦ ${d}</span>`)
+          .map(d => `<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded bg-zinc-900 border border-zinc-800 text-[11px] text-zinc-300">${sparkleSvg}<span>${d}</span></span>`)
           .join('');
       }
 
@@ -325,7 +345,7 @@ function initContactForm() {
   form.addEventListener('submit', async (e) => {
     e.preventDefault();
 
-    const originalBtnText = submitBtn ? submitBtn.textContent : 'Send Inquiry →';
+    const originalBtnHtml = submitBtn ? submitBtn.innerHTML : 'Send Inquiry';
     if (submitBtn) {
       submitBtn.disabled = true;
       submitBtn.textContent = 'Sending...';
@@ -351,9 +371,9 @@ function initContactForm() {
         }
         form.reset();
         if (submitBtn) {
-          submitBtn.textContent = 'Sent ✓';
+          submitBtn.innerHTML = '<span>Sent</span><svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>';
           setTimeout(() => {
-            submitBtn.textContent = originalBtnText;
+            submitBtn.innerHTML = originalBtnHtml;
             submitBtn.disabled = false;
             submitBtn.classList.remove('opacity-75');
           }, 4000);
@@ -370,7 +390,7 @@ function initContactForm() {
         }
         if (submitBtn) {
           submitBtn.disabled = false;
-          submitBtn.textContent = originalBtnText;
+          submitBtn.innerHTML = originalBtnHtml;
           submitBtn.classList.remove('opacity-75');
         }
       }
@@ -381,7 +401,7 @@ function initContactForm() {
       }
       if (submitBtn) {
         submitBtn.disabled = false;
-        submitBtn.textContent = originalBtnText;
+        submitBtn.innerHTML = originalBtnHtml;
         submitBtn.classList.remove('opacity-75');
       }
     }
@@ -444,9 +464,49 @@ function initScrollLayerGrid() {
 }
 
 // ==========================================================================
+// 7. THEME MODE SWITCHER (ON / OFF TOGGLE WITH SIDE ICON)
+// ==========================================================================
+const MOON_ICON_SVG = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>';
+const SUN_ICON_SVG = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg>';
+
+function initThemeToggle() {
+  const root = document.documentElement;
+  const isLight = localStorage.getItem('ph_theme') === 'light';
+  root.classList.toggle('light-mode', isLight);
+  root.dataset.theme = isLight ? 'light' : 'dark';
+
+  // React + Glisse top bar owns #theme-toggle-btn when #top-bar-root is mounted
+  if (document.getElementById('top-bar-root')) return;
+
+  const toggleBtn = document.getElementById('theme-toggle-btn');
+  const iconEl = document.getElementById('theme-toggle-icon');
+
+  function syncButtonState() {
+    const activeLight = root.classList.contains('light-mode');
+    if (iconEl) iconEl.innerHTML = activeLight ? SUN_ICON_SVG : MOON_ICON_SVG;
+    if (toggleBtn) {
+      toggleBtn.classList.toggle('is-on', activeLight);
+      toggleBtn.setAttribute('aria-checked', activeLight ? 'true' : 'false');
+    }
+  }
+
+  syncButtonState();
+
+  if (!toggleBtn) return;
+
+  toggleBtn.addEventListener('click', () => {
+    const activeLight = root.classList.toggle('light-mode');
+    root.dataset.theme = activeLight ? 'light' : 'dark';
+    localStorage.setItem('ph_theme', activeLight ? 'light' : 'dark');
+    syncButtonState();
+  });
+}
+
+// ==========================================================================
 // INITIALIZATION
 // ==========================================================================
 document.addEventListener('DOMContentLoaded', () => {
+  initThemeToggle();
   initTextPullUp();
   initScrollLayerGrid();
   initContactDuds();

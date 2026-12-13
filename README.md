@@ -8,23 +8,23 @@ A bespoke, minimalist black & white portfolio web application engineered for **P
 ## 📁 Portfolio Structure & Project Case Studies
 
 ### 1. [QORV](qorv.html)
-- **Display**: Primary 3D Metallic Emblem & Wordmark (`assets/qorv/qovinsta13.png`)
-- **Deliverables**: Primary Logo Construction, Logomark Geometry, Logo Clearspace Specs, Google Sans Typeface Specs, Color Palette System, Subway & Transit Billboards, Physical Brand Mockups (Apparel, Security Badge, Smartwatch), Tablet Website UI, and Social Media Templates.
+- **Display**: Rim-Lit Silhouette & QORV Mark (`Assets/Qorv/qorv-opt.png`)
+- **Deliverables**: Primary Logo Construction, Logomark Geometry, Logo Clearspace Specs, Google Sans Typeface Specs, Color Palette System, Subway & Transit Billboards, Physical Brand Mockups (Apparel, Security Badge, Smartwatch), Tablet Website UI, and Motion Identity Reels.
 - **Dedicated Page**: [qorv.html](qorv.html)
 
 ### 2. [Dmflux](dmflux.html)
-- **Display**: Primary 3D Optical Glass Bubble Mark (`assets/dmflux/dmfluxsoc.png`)
-- **Deliverables**: 3D Glass Symbol, Grid Construction, Stage Keynote Display, Lagos Outdoor Street Billboard Launch, Color Palette Specifications, Mobile Story Flow ("Leads tracked, while you work"), and Environmental Campaign Assets.
+- **Display**: Primary 3D Optical Glass Symbol & Wordmark (`Assets/Dmflux/dmflux-opt.png`)
+- **Deliverables**: 3D Optical Glass Symbol, Grid Construction, Keynote Stage Displays, Lagos Outdoor Street Billboard Launch, Poppins Typography & Emerald Palette, Mobile Story Flow, Wearable UI, and Branded Merchandise.
 - **Dedicated Page**: [dmflux.html](dmflux.html)
 
 ### 3. [Deploy](deploy.html)
-- **Display**: Primary Brand Mark & Slogan ("Ship your ideas. Not your time.") (`assets/Deploy/deploy_sm2.png`)
-- **Deliverables**: App Icon & Fluid Vertical Waveform, Laser Green Palette Architecture, Physical Glowing Hardware Device in Hand, Performance Metrics Badges (83%↑ Productivity, 300k+ Hosted Sites), Cybernetic Spatial Brand Visuals, and Developer Portal Interface.
+- **Display**: Primary Brand Mark & Slogan ("Ship your ideas. Not your time.") (`Assets/Deploy/deploy-opt2.png`)
+- **Deliverables**: App Icon & Fluted Waveform, Laser Green Palette Architecture, Space Grotesk Font Spec, Physical Glowing Hardware Emblem, Apple Watch & iOS UI, and Developer Swag.
 - **Dedicated Page**: [deploy.html](deploy.html)
 
 ### 4. [Social media designs](social-media-designs.html)
-- **Display**: Primary 3D Growth Architecture ("Stop chasing customers. build demand instead") (`assets/Social media designs/qorv smds.png`)
-- **Deliverables**: 3D Futuristic AI Launch drops (ChatATP Cyborg Astronaut, "A New Season To Build Smarter", Gurulabs Bionic Vial), Strategic B2B Carousels (Project Amplify QORV x TAS), and Performance Conversion Assets (Dmflux Receipt visuals, Analytics UI cards, and Growth creatives).
+- **Display**: Primary 3D Growth Architecture ("Stop chasing customers. build demand instead") (`Assets/Social media designs/smd-opt3.png`)
+- **Deliverables**: 3D Futuristic AI Launch drops (ChatATP Cyborg Astronaut, "A New Season To Build Smarter", Gurulabs Bionic Vial), Strategic Campaigns (QORV x TAS), and Performance Conversion Assets (Dmflux Influencer & Tournament Creatives).
 - **Dedicated Page**: [social-media-designs.html](social-media-designs.html)
 
 ---
