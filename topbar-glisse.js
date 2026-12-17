@@ -64,11 +64,47 @@ function ArrowLeftIcon() {
   );
 }
 
+function MenuLinesIcon() {
+  return h(
+    "svg",
+    {
+      viewBox: "0 0 24 24",
+      fill: "none",
+      stroke: "currentColor",
+      strokeWidth: 2,
+      strokeLinecap: "round",
+      strokeLinejoin: "round",
+      "aria-hidden": true,
+    },
+    h("line", { x1: 4, y1: 6, x2: 20, y2: 6 }),
+    h("line", { x1: 4, y1: 12, x2: 20, y2: 12 }),
+    h("line", { x1: 4, y1: 18, x2: 20, y2: 18 })
+  );
+}
+
+function CloseIcon() {
+  return h(
+    "svg",
+    {
+      viewBox: "0 0 24 24",
+      fill: "none",
+      stroke: "currentColor",
+      strokeWidth: 2,
+      strokeLinecap: "round",
+      strokeLinejoin: "round",
+      "aria-hidden": true,
+    },
+    h("path", { d: "M18 6 6 18" }),
+    h("path", { d: "m6 6 12 12" })
+  );
+}
+
 function GlisseTopBar({ isSubpage }) {
   const [isLight, setIsLight] = useState(() =>
     document.documentElement.classList.contains("light-mode") ||
     localStorage.getItem("ph_theme") === "light"
   );
+  const [menuOpen, setMenuOpen] = useState(false);
 
   useEffect(() => {
     const root = document.documentElement;
@@ -77,135 +113,209 @@ function GlisseTopBar({ isSubpage }) {
     localStorage.setItem("ph_theme", isLight ? "light" : "dark");
   }, [isLight]);
 
-  const toggleTheme = () => setIsLight((prev) => !prev);
+  useEffect(() => {
+    if (!menuOpen) return;
+    const onKeyDown = (e) => {
+      if (e.key === "Escape") setMenuOpen(false);
+    };
+    const onDocClick = (e) => {
+      const shell = document.getElementById("top-bar-root");
+      if (shell && !shell.contains(e.target)) setMenuOpen(false);
+    };
+    window.addEventListener("keydown", onKeyDown);
+    document.addEventListener("click", onDocClick);
+    return () => {
+      window.removeEventListener("keydown", onKeyDown);
+      document.removeEventListener("click", onDocClick);
+    };
+  }, [menuOpen]);
 
-  // High-refraction (+70%) crystal-clear Glisse liquid glass parameters
-  // Kept within Glisse's 80,000 px^2 lens threshold so backdrop refraction + rim activate cleanly
+  const toggleTheme = () => setIsLight((prev) => !prev);
+  const toggleMenu = () => setMenuOpen((prev) => !prev);
+  const closeMenu = () => setMenuOpen(false);
+
+  // Ultra-clear Glisse liquid glass parameters (3x reduced refraction from 8.7/7.2 -> 2.9/2.4, 50% clearer blur & wash)
+  // Kept within Glisse's 80,000 px^2 lens threshold so backdrop refraction + soft rim activate cleanly
   const glassStyle = {
     width: "100%",
     maxWidth: "min(calc(100vw - 1.5rem), 68rem)",
-    minHeight: "56px",
     borderRadius: "9999px",
-    "--lg-glass-depth": 0.94,
+    "--lg-glass-depth": 0.72,
     "--lg-glass-bend": 2.9,
     "--lg-glass-dispersion": 2.4,
-    "--lg-glass-zoom": 1.2,
-    "--lg-blur": "3px",
-    "--lg-saturate": 1.15,
-    "--lg-glass": isLight ? "rgb(255 255 255 / 0.10)" : "rgb(255 255 255 / 0.02)",
-    "--lg-rim-shine": isLight ? 0.42 : 0.72,
+    "--lg-glass-zoom": 1.12,
+    "--lg-blur": "1px",
+    "--lg-saturate": 1.1,
+    "--lg-glass": isLight ? "rgb(255 255 255 / 0.05)" : "rgb(255 255 255 / 0.01)",
+    "--lg-edge": isLight ? "rgb(15 23 42 / 0.05)" : "rgb(255 255 255 / 0.045)",
+    "--lg-rim-shine": isLight ? 0.12 : 0.15,
   };
 
+  const mobileLinks = isSubpage
+    ? [
+        { label: "Overview", href: "index.html" },
+        { label: "QORV", href: "qorv.html" },
+        { label: "Dmflux", href: "dmflux.html" },
+        { label: "Deploy", href: "deploy.html" },
+        { label: "Social Media Designs", href: "social-media-designs.html" },
+        { label: "Contact", href: "index.html#contact" },
+      ]
+    : [
+        { label: "Work", href: "#work" },
+        { label: "About", href: "#about" },
+        { label: "Contact", href: "#contact" },
+      ];
+
   return h(
-    Glass,
-    {
-      className: "glisse-top-bar glass-top-panel",
-      style: glassStyle,
-    },
+    React.Fragment,
+    null,
     h(
-      "div",
-      { className: "w-full flex items-center justify-between" },
-      isSubpage
-        ? h(
-            "a",
+      Glass,
+      {
+        className: "glisse-top-bar glass-top-panel",
+        style: glassStyle,
+      },
+      h(
+        "div",
+        { className: "w-full flex items-center justify-between" },
+        isSubpage
+          ? h(
+              "a",
+              {
+                href: "index.html",
+                className:
+                  "top-bar-sub-back flex items-center gap-2 text-xs text-zinc-400 hover:text-white transition-colors",
+              },
+              h(ArrowLeftIcon),
+              h("span", null, "Return to Portfolio")
+            )
+          : h(
+              "a",
+              {
+                href: "#",
+                className: "flex items-center",
+                "aria-label": "PH - Brand Designer",
+              },
+              h(
+                "span",
+                { className: "brand-logo-circle" },
+                h("img", { src: "Assets/icons/favicon.png.png", alt: "PH" })
+              )
+            ),
+
+        isSubpage
+          ? h(
+              "a",
+              {
+                href: "index.html",
+                className: "brand-logo-circle",
+                "aria-label": "PH - Brand Designer",
+              },
+              h("img", { src: "Assets/icons/favicon.png.png", alt: "PH" })
+            )
+          : h(
+              "nav",
+              {
+                className:
+                  "hidden md:flex items-center gap-8 text-xs uppercase tracking-wider text-zinc-400",
+              },
+              h(
+                "a",
+                { href: "#work", className: "hover:text-white transition-colors" },
+                "Work"
+              ),
+              h(
+                "a",
+                { href: "#about", className: "hover:text-white transition-colors" },
+                "About"
+              ),
+              h(
+                "a",
+                {
+                  href: "#contact",
+                  className: "hover:text-white transition-colors",
+                },
+                "Contact"
+              )
+            ),
+
+        h(
+          "div",
+          { className: "top-bar-right-controls flex items-center gap-4" },
+          h(
+            "button",
             {
-              href: "index.html",
-              className:
-                "flex items-center gap-2 text-xs text-zinc-400 hover:text-white transition-colors",
-            },
-            h(ArrowLeftIcon),
-            h("span", null, "Return to Portfolio")
-          )
-        : h(
-            "a",
-            {
-              href: "#",
-              className: "flex items-center",
-              "aria-label": "PH - Brand Designer",
+              id: "theme-toggle-btn",
+              type: "button",
+              role: "switch",
+              "aria-checked": isLight ? "true" : "false",
+              className: `theme-switch-btn${isLight ? " is-on" : ""}`,
+              "aria-label": "Toggle Light Mode",
+              title: "Toggle Light / Dark Mode",
+              onClick: toggleTheme,
             },
             h(
               "span",
-              { className: "brand-logo-circle" },
-              h("img", { src: "Assets/icons/favicon.png.png", alt: "PH" })
+              {
+                className: "theme-switch-icon",
+                id: "theme-toggle-icon",
+                "aria-hidden": true,
+              },
+              isLight ? h(SunIcon) : h(MoonIcon)
+            ),
+            h(
+              "span",
+              { className: "theme-switch-track", "aria-hidden": true },
+              h("span", { className: "theme-switch-thumb" })
             )
           ),
-
-      isSubpage
-        ? h(
+          h(
             "a",
             {
-              href: "index.html",
-              className: "brand-logo-circle",
-              "aria-label": "PH - Brand Designer",
+              href: isSubpage ? "index.html#contact" : "#contact",
+              className: "top-bar-contact-desktop glass-btn text-xs py-1.5 px-4",
             },
-            h("img", { src: "Assets/icons/favicon.png.png", alt: "PH" })
-          )
-        : h(
-            "nav",
+            "Contact"
+          ),
+          h(
+            "button",
             {
-              className:
-                "hidden md:flex items-center gap-8 text-xs uppercase tracking-wider text-zinc-400",
+              id: "mobile-menu-btn",
+              type: "button",
+              className: "top-bar-menu-btn",
+              "aria-label": menuOpen ? "Close menu" : "Open menu",
+              "aria-expanded": menuOpen ? "true" : "false",
+              "aria-controls": "mobile-nav-menu",
+              onClick: toggleMenu,
             },
-            h(
-              "a",
-              { href: "#work", className: "hover:text-white transition-colors" },
-              "Work"
-            ),
-            h(
-              "a",
-              { href: "#about", className: "hover:text-white transition-colors" },
-              "About"
-            ),
+            menuOpen ? h(CloseIcon) : h(MenuLinesIcon)
+          )
+        )
+      )
+    ),
+    menuOpen
+      ? h(
+          "div",
+          {
+            id: "mobile-nav-menu",
+            className: "mobile-nav-dropdown",
+            role: "navigation",
+            "aria-label": "Mobile Navigation",
+          },
+          mobileLinks.map((item) =>
             h(
               "a",
               {
-                href: "#contact",
-                className: "hover:text-white transition-colors",
+                key: item.href + item.label,
+                href: item.href,
+                className: "mobile-nav-link",
+                onClick: closeMenu,
               },
-              "Contact"
+              item.label
             )
-          ),
-
-      h(
-        "div",
-        { className: "flex items-center gap-4" },
-        h(
-          "button",
-          {
-            id: "theme-toggle-btn",
-            type: "button",
-            role: "switch",
-            "aria-checked": isLight ? "true" : "false",
-            className: `theme-switch-btn${isLight ? " is-on" : ""}`,
-            "aria-label": "Toggle Light Mode",
-            title: "Toggle Light / Dark Mode",
-            onClick: toggleTheme,
-          },
-          h(
-            "span",
-            {
-              className: "theme-switch-icon",
-              id: "theme-toggle-icon",
-              "aria-hidden": true,
-            },
-            isLight ? h(SunIcon) : h(MoonIcon)
-          ),
-          h(
-            "span",
-            { className: "theme-switch-track", "aria-hidden": true },
-            h("span", { className: "theme-switch-thumb" })
           )
-        ),
-        h(
-          "a",
-          {
-            href: isSubpage ? "index.html#contact" : "#contact",
-            className: "glass-btn text-xs py-1.5 px-4",
-          },
-          "Contact"
         )
-      )
-    )
+      : null
   );
 }
 
